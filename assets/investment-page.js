@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var WHATSAPP_NUMBER = "971568178590";
+  var WHATSAPP_NUMBER = "971585737702";
   var GA_MEASUREMENT_ID = "G-FKBG3R7M7Q";
   var GOOGLE_ADS_ID = "AW-18275277175";
   var GOOGLE_ADS_FORM_COMPLETED_SEND_TO = "AW-18275277175/EqIyCIKdztAcEPeyqopE";
@@ -301,13 +301,6 @@
     if (consentField) grid.insertBefore(qualification, consentField);
     else grid.appendChild(qualification);
     grid.prepend.apply(grid, firstStep);
-
-    var legal = document.createElement("p");
-    legal.className = "form-legal-links";
-    legal.innerHTML = language === "ru"
-      ? 'Отправляя форму, вы соглашаетесь с обработкой запроса по <a href="/privacy.html">Политике конфиденциальности</a> и принимаете <a href="/terms.html">Условия использования сайта</a>.'
-      : 'By submitting, you agree to request processing under the <a href="/privacy.html">Privacy Policy</a> and accept the website <a href="/terms.html">Terms</a>.';
-    if (consentField) consentField.appendChild(legal);
 
     var submit = form.querySelector('button[type="submit"]');
     if (submit) submit.textContent = copy.submit;
@@ -687,7 +680,17 @@
 
     var disclosure = document.createElement("details");
     disclosure.className = "risk-disclosure";
-    disclosure.id = "important-information";
+    // The section owns the anchor even without JavaScript. Open it on direct
+    // visits, hash navigation and repeated clicks after a reader closes it.
+    function revealInformation() { disclosure.open = true; }
+    function followHash() {
+      if (location.hash === "#important-information") revealInformation();
+    }
+    document.querySelectorAll('a[href="#important-information"]').forEach(function (link) {
+      link.addEventListener("click", revealInformation);
+    });
+    window.addEventListener("hashchange", followHash);
+    followHash();
 
     var summary = document.createElement("summary");
     summary.innerHTML = language === "ru"
@@ -784,7 +787,7 @@
     });
   }
 
-  document.querySelectorAll('a[href*="wa.me/971568178590"]').forEach(function (link) {
+  document.querySelectorAll('a[href*="wa.me/971585737702"]').forEach(function (link) {
     link.addEventListener("click", function () {
       link.href = leadContract.attributedWhatsAppUrl(link.href, document.documentElement.lang === "ru" ? "investment_interest_ru" : "investment_interest_en", document.documentElement.lang);
       leadContract.trackUnsaved({ event_category: "investment", event_label: document.documentElement.lang, source: "investor_page" });
